@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic and technical projects in AI, computer vision, machine learning and software engineering.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #242824;
+      --muted: #656d67;
+      --line: #e5e9e5;
+      --soft: #f7f9f7;
+      --accent: #527466;
+      --content: 900px;
+    }
+    * { box-sizing: border-box; }
+    html { background: #fff; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    button, input { font: inherit; }
+    .page { width: min(var(--content), calc(100% - 56px)); margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 20px; font-weight: 700; letter-spacing: -.04em; }
+    .contact {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
+      font-size: 13px;
+    }
+    .contact-label { color: var(--muted); margin-right: 1px; }
+    .contact a { border-bottom: 1px solid #d5ddd7; padding-bottom: 1px; }
+
+    .intro { padding: 38px 0 31px; }
+    .intro-copy { max-width: 760px; margin: 0; color: #424a44; font-size: 17px; line-height: 1.75; }
+    .open-source-note { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; }
+
+    .projects-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin: 12px 0 17px; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -.045em; line-height: 1.2; }
+    .search-wrap { position: relative; margin-bottom: 35px; }
+    .search-icon { position: absolute; left: 14px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: #7a837c; pointer-events: none; }
+    #project-search {
+      display: block;
+      width: 100%;
+      height: 46px;
+      padding: 0 15px 0 43px;
+      border: 1px solid #dfe5e0;
+      border-radius: 5px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font-size: 14px;
+    }
+    #project-search:focus { border-color: #9db5a8; box-shadow: 0 0 0 3px rgba(82,116,102,.09); }
+    #project-search::placeholder { color: #8a928c; }
+
+    .project-group { margin: 0 0 43px; }
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 0 0 13px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .project-list { border-top: 1px solid var(--line); }
+    .project-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      align-items: center;
+      width: 100%;
+      min-height: 84px;
+      gap: 17px;
+      padding: 11px 2px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .project-row:hover .project-title, .project-row:focus-visible .project-title { color: var(--accent); }
+    .project-row:focus-visible { outline: 2px solid #9db5a8; outline-offset: 2px; }
+    .project-thumb { width: 76px; height: 60px; display: block; object-fit: cover; background: var(--soft); border-radius: 3px; }
+    .project-title { font-size: 15px; font-weight: 600; line-height: 1.45; transition: color .15s ease; }
+    .no-results { display: none; padding: 24px 0 36px; color: var(--muted); font-size: 14px; }
+
+    footer { margin-top: 54px; padding: 17px 0 26px; border-top: 1px solid var(--line); color: #858c86; font-size: 12px; }
+
+    dialog {
+      width: min(660px, calc(100% - 28px));
+      max-width: 660px;
+      max-height: min(88vh, 830px);
+      overflow: auto;
+      padding: 0;
+      border: 1px solid #e1e7e2;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 20px 70px rgba(0,0,0,.17);
+    }
+    dialog::backdrop { background: rgba(25,34,29,.34); }
+    .dialog-image-wrap { position: relative; aspect-ratio: 16 / 8; overflow: hidden; background: var(--soft); }
+    .dialog-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .close-button {
+      position: absolute; top: 12px; right: 12px;
+      width: 35px; height: 35px; border: 1px solid #e5e9e5; border-radius: 50%;
+      background: rgba(255,255,255,.96); color: #28312b; font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .dialog-content { padding: 25px 28px 30px; }
+    dialog h2 { margin: 0; font-size: clamp(22px, 4vw, 28px); line-height: 1.25; letter-spacing: -.035em; }
+    .detail-block { margin-top: 22px; }
+    .detail-block h3 { margin: 0 0 9px; color: #69736c; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .keywords { display: flex; flex-wrap: wrap; gap: 7px; }
+    .keyword { padding: 4px 8px; border: 1px solid #e4e9e4; border-radius: 3px; background: #fafbfa; color: #4a544d; font-size: 12px; line-height: 1.5; }
+    .overview { margin: 0; color: #414a43; font-size: 15px; line-height: 1.8; }
+
+    @media (max-width: 600px) {
+      .page { width: calc(100% - 34px); }
+      .topbar { min-height: 64px; align-items: flex-start; padding: 16px 0 13px; }
+      .brand { font-size: 19px; }
+      .contact { gap: 10px 13px; font-size: 12px; }
+      .contact-label { width: 100%; text-align: right; }
+      .intro { padding: 28px 0 25px; }
+      .intro-copy { font-size: 15px; }
+      .projects-head { margin-top: 6px; }
+      h1 { font-size: 25px; }
+      .search-wrap { margin-bottom: 28px; }
+      .project-group { margin-bottom: 35px; }
+      .project-row { grid-template-columns: 68px minmax(0,1fr); min-height: 76px; gap: 13px; }
+      .project-thumb { width: 68px; height: 54px; }
+      .project-title { font-size: 14px; }
+      .dialog-content { padding: 21px 19px 25px; }
+      .dialog-image-wrap { aspect-ratio: 16 / 9; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <main class="page" id="top">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Portfolio home">Portfolio</a>
+      <nav class="contact" aria-label="Contact">
+        <span class="contact-label">Contact</span>
+        <a id="email-link" href="mailto:your.email@example.com">Email</a>
+        <a id="github-link" href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a id="linkedin-link" href="https://www.linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <section class="intro" aria-label="Introduction">
+      <p class="intro-copy">
+        I am a Master's student in AI &amp; Computer Vision at Université Paris Cité. My work spans computer vision, representation learning and language models, alongside software and data projects.
+        <span class="open-source-note">Most of these projects are not open-source.</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="projects-title">
+      <div class="projects-head">
+        <h1 id="projects-title">Projects</h1>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="project-search" type="search" placeholder="Search projects by title, keyword or topic..." autocomplete="off" aria-label="Search projects">
+      </div>
+      <div id="project-groups"></div>
+      <p class="no-results" id="no-results" role="status">No projects match your search.</p>
+    </section>
+
+    <footer>Portfolio</footer>
+  </main>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-image-wrap">
+      <img class="dialog-image" id="dialog-image" src="" alt="">
+      <button class="close-button" id="dialog-close" type="button" aria-label="Close project details">×</button>
+    </div>
+    <div class="dialog-content">
+      <h2 id="dialog-title"></h2>
+      <section class="detail-block">
+        <h3>Keywords</h3>
+        <div class="keywords" id="dialog-keywords"></div>
+      </section>
+      <section class="detail-block">
+        <h3>Overview</h3>
+        <p class="overview" id="dialog-overview"></p>
+      </section>
+    </div>
+  </dialog>
+
+  <script>
+    const PROFILE = {
+      email: "your.email@example.com",
+      github: "https://github.com/YOUR_USERNAME",
+      linkedin: "https://www.linkedin.com/in/YOUR_PROFILE"
+    };
+
+    const PROJECT_GROUPS = [{"name":"Academic Projects","projects":[{"id":"deception-video","title":"Facial Video Analysis for Deception Research","image":"facial-analysis.svg","alt":"Illustrative facial landmark and behavioural-signal visualization","keywords":["Computer Vision","OpenFace","MediaPipe","ResNet-50","Video Analysis"],"overview":"Research work on facial and behavioural information in real-world trial videos, with an emphasis on the challenges of analysing high-stakes recordings rather than controlled laboratory footage. The study considers how facial movements and visual representations can be examined together, and discusses the limits of drawing conclusions from facial cues alone. A related scientific manuscript is currently under review; the work is research-oriented and is not presented as a validated lie-detection system."},{"id":"superpixels","title":"Superpixel Segmentation: Methods & Evaluation","image":"superpixels-results.jpg","alt":"Actual superpixel comparison figure from the project presentation, including SLIC and alternative methods","keywords":["Image Segmentation","SLIC","Superpixels","ForestEyes","Evaluation Metrics"],"overview":"Comparative study of superpixel segmentation methods, using SLIC as a reference and examining the ForestEyes application to satellite images and deforestation analysis. The work compares criteria such as boundary adherence, region consistency, compactness and computational cost, while considering the usefulness of segments for human annotation. The main takeaway is that the choice of method depends on the image data and the intended task rather than on a universal ranking."},{"id":"glimps-intelligence","title":"GLIMPS: Strategic Intelligence & Company Analysis","image":"glimps-security.svg","alt":"Illustrative cybersecurity shield and code analysis symbols","keywords":["Cybersecurity","AI","Malware Analysis","Reverse Engineering","Technology Watch","Market Research"],"overview":"Strategic research project on GLIMPS, a French company working in cybersecurity and AI-assisted malware analysis. The work brought together information on the company’s background, legal identity, technologies, products, market position, ecosystem and financial indicators. It also involved checking claims against dated sources and distinguishing company-reported information from independently verifiable facts. This was a documentary and technology-watch project, not a practical malware-analysis exercise."},{"id":"graph-neural-networks","title":"Graph Neural Networks: Graph-Based Learning","image":"gnn-learning.svg","alt":"Illustrative graph of connected nodes for graph representation learning","keywords":["Graph Neural Networks","GNN","Graph Representation","Deep Learning"],"overview":"An academic exploration of Graph Neural Networks and their use for data represented as nodes and relationships. The work focuses on the central idea of learning node or graph representations by taking neighbouring information and connections into account, rather than treating every observation independently. It also considers why graph-based learning is useful when relationships are an important part of the data. The specific architecture, dataset and experimental results are not documented in the available project notes."}]},{"name":"Technical Projects","projects":[{"id":"scene-graph-gnn","title":"Graph Neural Networks for Scene Representation","image":"graphcl-psg.svg","alt":"Illustrative graph of connected scene elements","keywords":["Graph Neural Networks","GNN","Scene Graphs","Representation Learning","Similarity Search","PyTorch Geometric"],"overview":"Research project carried out during an internship at LIPADE, focused on representing visual scenes through the objects they contain and the relationships between them. The work explores how graph neural networks can learn a representation of a scene and support the retrieval of structurally or semantically related scenes. It builds on an academic study of graph-based learning and applies those ideas to a scene-understanding task. The public description stays at the project level and does not disclose the detailed model design or training procedure."},{"id":"lung-ct","title":"Lung Nodule Segmentation from CT Scans","image":"lung-ct.svg","alt":"Illustrative cross-sectional CT scan and highlighted region","keywords":["Medical Imaging","LUNA16","SimpleITK","U-Net","Image Preprocessing"],"overview":"Medical-imaging workflow using LUNA16 CT volumes and nodule annotations. The work covered loading and examining 3D scans, understanding image spacing and orientation, aligning physical annotation coordinates with voxel locations, and preparing segmentation masks. Preprocessing included intensity clipping, normalisation and resampling. Particular attention was given to coordinate handling and mask alignment before segmentation experiments."},{"id":"quickdraw","title":"Sketch Classification & Shape Representation","image":"quickdraw.svg","alt":"Illustrative hand-drawn shapes used to represent sketch classification","keywords":["QuickDraw","CNN","VAE","Vision Transformer","Shape Representation"],"overview":"Model-comparison project using an eight-class subset of QuickDraw. CNN, VAE and Vision Transformer approaches were explored alongside a shape-oriented representation baseline. The experiments considered how position, orientation and scale affect sketch representations, with accuracy and macro-F1 used to assess classification."},{"id":"gan-segmentation","title":"Image Segmentation with Generative Adversarial Networks","image":"gan-segmentation.svg","alt":"Illustrative comparison between an input image and a segmented region map","keywords":["Image Segmentation","GAN","Python","Preprocessing","Computer Vision"],"overview":"A computer-vision project applying Generative Adversarial Networks to image segmentation. The work covers preparing the input data, implementing an adversarial segmentation workflow and examining the resulting segmentation outputs. The available project description does not specify the dataset, GAN variant or quantitative benchmark, so the overview stays focused on the confirmed work rather than assuming a particular architecture or performance."},{"id":"orb-feature-matching","title":"Keypoint Detection & Feature Matching with ORB","image":"orb-matching.svg","alt":"Illustrative feature correspondences between two image views","keywords":["Python","OpenCV","ORB","Keypoint Detection","Feature Matching"],"overview":"A classical computer-vision workflow using ORB to detect distinctive local keypoints in images and compute binary descriptors for them. Descriptors from different views can then be matched to identify candidate visual correspondences. The project introduces a lightweight alternative to learned feature extractors and focuses on the stages from keypoint detection through descriptor matching and inspection of the correspondences."},{"id":"icy-spot-analysis","title":"Spot Detection & ROI Analysis with Icy","image":"icy-microscopy.svg","alt":"Illustrative microscopy field with highlighted spots and regions of interest","keywords":["Icy","Microscopy","K-means","Thresholding","Label","ROI Analysis"],"overview":"Image-analysis workflow built in Icy for spot detection and region-of-interest extraction. The pipeline combined image import, K-means segmentation, thresholding, labelling and ROI analysis. The work also examined how detected regions are passed between processing blocks and how channel selection affects the result."},{"id":"satellite-deforestation","title":"Satellite Image Segmentation for Deforestation Analysis","image":"satellite-deforestation.jpg","alt":"Deforestation and forest map from the satellite-image presentation","keywords":["Remote Sensing","Satellite Imagery","PCA","SLIC","Superpixels","Machine Learning"],"overview":"Remote-sensing project exploring the analysis of deforested areas in multispectral satellite imagery. PCA was considered for reducing spectral dimensionality, while SLIC groups neighbouring pixels into coherent regions that can be described and analysed further. The work also reviewed segmentation-quality measures for cases where a complete ground-truth mask is unavailable."},{"id":"webcam-calibration-ar","title":"Webcam Calibration & 3D Augmented Reality","image":"webcam-ar.svg","alt":"Illustrative chessboard calibration target with a projected three-dimensional cube","keywords":["OpenCV","Camera Calibration","solvePnP","projectPoints","3D Projection","Augmented Reality"],"overview":"OpenCV application for calibrating a webcam and placing a virtual 3D object over a live chessboard view. The workflow detects and refines chessboard corners, estimates camera parameters and lens distortion, then uses pose estimation to project a cube and the XYZ axes onto the video. Calibration parameters are saved for later use."},{"id":"vae-gan","title":"Image Generation with Convolutional VAE & GAN","image":"pokemon-dataset.jpg","alt":"Example Pokémon images from the image dataset used in the VAE and GAN lab","keywords":["PyTorch","Convolutional VAE","GAN","Latent Space","Image Generation"],"overview":"A practical generative-modelling lab using a Pokémon image dataset. The notebook builds a convolutional variational autoencoder with a 128-dimensional latent representation, trains it to reconstruct images, visualises reconstructions and samples images from randomly drawn latent vectors. A convolutional GAN workflow is then introduced through generator and discriminator components. The project explores the differences between reconstruction-based and adversarial objectives and the importance of inspecting generated outputs during training."},{"id":"rule-based-expert-system","title":"Rule-Based Expert System","image":"expert-system.svg","alt":"Illustrative rule tree showing facts leading to conclusions","keywords":["Expert Systems","Rule-Based AI","Knowledge Base","Inference Engine"],"overview":"An introductory symbolic-AI project built around a structured knowledge base and a simple inference engine. Facts and explicit rules represent the available domain knowledge; the engine checks which rules apply and uses them to derive conclusions. The project explores the separation between representing knowledge and reasoning over it. The exact application domain and inference strategy are not specified in the available notes."},{"id":"roberta-sentiment","title":"Sentiment Classification with RoBERTa","image":"roberta-sentiment.svg","alt":"Illustrative text tokens and sentiment classification score","keywords":["NLP","RoBERTa","Hugging Face","Fine-Tuning","LoRA","PEFT"],"overview":"Experiment adapting a pretrained RoBERTa model to binary sentiment classification on Rotten Tomatoes reviews. The comparison covered direct inference, linear probing, full and partial fine-tuning, and LoRA. The report records 87% accuracy for full and partial fine-tuning and 86% for LoRA on the evaluated split; these results are reported as coursework findings, not as a multi-run benchmark."},{"id":"semantic-document-retrieval","title":"Semantic Document Retrieval & Search Evaluation","image":"semantic-umap.jpg","alt":"UMAP projection of document embeddings from the semantic retrieval report","keywords":["Information Retrieval","TF-IDF","BM25+","Sentence Transformers","MiniLM","UMAP","MRR"],"overview":"Search-system project comparing lexical ranking with semantic document retrieval over a corpus of roughly 216,000 documents. TF-IDF and BM25+ were compared with Sentence Transformer embeddings ranked by cosine similarity. UMAP was used to inspect category structure, while Recall@K, Precision@K and Mean Reciprocal Rank measured retrieval quality. In the reported evaluation, dense embeddings achieved stronger ranking results than the lexical baselines."},{"id":"microservices-k8s","title":"Event Management Platform with Microservices","image":"microservices.svg","alt":"Illustrative distributed application with connected frontend, services and database","keywords":["React","Vite","Node.js","Django REST","PostgreSQL","gRPC","Docker","Kubernetes"],"overview":"A distributed event-management prototype with a React/Vite frontend, JWT-based authentication and event and participant views. Its backend combines an Express gateway with separate Node.js and Django REST services, PostgreSQL persistence and a gRPC event-checking service. Docker is used to package the components, while Kubernetes and a local virtualised lab environment are used to explore deployment and service communication. The work demonstrates a multi-service architecture in a lab setting, not a production-scale platform."},{"id":"spark-mapreduce","title":"Apache Spark & MapReduce: Distributed Data Processing","image":"spark-architecture.jpg","alt":"Spark ecosystem diagram from the Apache Spark and MapReduce report","keywords":["Apache Spark 3.5.3","PySpark","MapReduce","Hadoop","Big Data","Java"],"overview":"A Big Data study comparing Hadoop MapReduce with Apache Spark, accompanied by a documented local setup. The report explains the Map and Reduce stages, then contrasts disk-oriented batch processing with Spark's DAG/RDD execution model and wider ecosystem, including Spark SQL, Streaming and MLlib. The practical part configures Java JDK 11, Spark 3.5.3, Windows compatibility utilities and environment variables, then verifies spark-shell and a local PySpark SparkSession. It is a local setup exercise, not a production cluster benchmark."},{"id":"food-qr-app","title":"Food Product QR Scanner Mobile App","image":"food-qr.svg","alt":"Illustrative food product package next to a QR code","keywords":["Mobile Application","QR Code","Food Products","Product Information","Nutrition"],"overview":"A mobile application designed to make food-product information accessible through QR-code scanning. The user scans a code on a product, the application reads the encoded identifier and displays the associated product information, including nutritional details. The project focuses on the end-to-end user workflow from scanning through to presenting structured product data. The specific mobile framework and product-data source are not documented in the available notes."},{"id":"web-development","title":"Dynamic & Responsive Web Development","image":"web-development.svg","alt":"Illustrative responsive web interface and content panels","keywords":["Web Development","Responsive Design","Databases","Authentication","Full Stack"],"overview":"A collection of web-development work focused on dynamic websites and responsive user interfaces. The projects cover page layouts that adapt to different screen sizes, integration with databases for storing and retrieving application data, and user-authentication flows for protected or personalised areas. The available notes do not identify one specific framework, database engine or deployed product, so the description remains technology-agnostic."}]}];
+    const groupContainer = document.getElementById("project-groups");
+    const searchInput = document.getElementById("project-search");
+    const noResults = document.getElementById("no-results");
+    const projectDialog = document.getElementById("project-dialog");
+    const dialogImage = document.getElementById("dialog-image");
+    const closeButton = document.getElementById("dialog-close");
+    let lastTrigger = null;
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function allProjects() {
+      return PROJECT_GROUPS.flatMap((group) => group.projects);
+    }
+
+    function projectMatches(project, query) {
+      if (!query) return true;
+      const searchable = [project.title, project.overview, ...(project.keywords || [])].join(" ").toLocaleLowerCase();
+      return searchable.includes(query);
+    }
+
+    function renderProjects(query = "") {
+      let visibleCount = 0;
+      groupContainer.innerHTML = PROJECT_GROUPS.map((group, groupIndex) => {
+        const matchingProjects = group.projects.filter((project) => projectMatches(project, query));
+        visibleCount += matchingProjects.length;
+        if (!matchingProjects.length) return "";
+        return `
+          <section class="project-group" aria-labelledby="group-${groupIndex}">
+            <h2 class="group-title" id="group-${groupIndex}">${escapeHTML(group.name)}</h2>
+            <div class="project-list">
+              ${matchingProjects.map((project) => `
+                <button class="project-row" type="button" data-project-id="${escapeHTML(project.id)}">
+                  <img class="project-thumb" src="./assets/${escapeHTML(project.image)}" alt="${escapeHTML(project.alt)}" loading="lazy" decoding="async">
+                  <span class="project-title">${escapeHTML(project.title)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+      noResults.style.display = visibleCount ? "none" : "block";
+    }
+
+    function openProject(projectId, trigger) {
+      const project = allProjects().find((item) => item.id === projectId);
+      if (!project) return;
+      lastTrigger = trigger;
+      dialogImage.src = `./assets/${project.image}`;
+      dialogImage.alt = project.alt;
+      document.getElementById("dialog-title").textContent = project.title;
+      document.getElementById("dialog-overview").textContent = project.overview;
+      document.getElementById("dialog-keywords").innerHTML = project.keywords
+        .map((word) => `<span class="keyword">${escapeHTML(word)}</span>`).join("");
+      projectDialog.showModal();
+      closeButton.focus();
+    }
+
+    groupContainer.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-project-id]");
+      if (trigger) openProject(trigger.dataset.projectId, trigger);
+    });
+    searchInput.addEventListener("input", () => renderProjects(searchInput.value.trim().toLocaleLowerCase()));
+    closeButton.addEventListener("click", () => projectDialog.close());
+    projectDialog.addEventListener("click", (event) => {
+      if (event.target === projectDialog) projectDialog.close();
+    });
+    projectDialog.addEventListener("close", () => {
+      if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+    });
+
+    document.getElementById("email-link").href = `mailto:${PROFILE.email}`;
+    document.getElementById("github-link").href = PROFILE.github;
+    document.getElementById("linkedin-link").href = PROFILE.linkedin;
+    renderProjects();
+  </script>
+</body>
+</html>
