@@ -106,7 +106,7 @@
     }
     .project-row:hover .project-title, .project-row:focus-visible .project-title { color: var(--accent); }
     .project-row:focus-visible { outline: 2px solid #9db5a8; outline-offset: 2px; }
-    .project-thumb { width: 76px; height: 60px; display: block; object-fit: cover; background: var(--soft); border-radius: 3px; }
+    .project-thumb { width: 76px; height: 60px; display: block; object-fit: contain; background: var(--soft); border-radius: 3px; }
     .project-copy { display: block; min-width: 0; }
     .project-title { font-size: 15px; font-weight: 600; line-height: 1.45; transition: color .15s ease; }
     .project-date { justify-self: end; align-self: center; color: #858d87; font-size: 12px; white-space: nowrap; padding-left: 12px; text-align: right; }
@@ -126,8 +126,23 @@
       box-shadow: 0 20px 70px rgba(0,0,0,.17);
     }
     dialog::backdrop { background: rgba(25,34,29,.34); }
-    .dialog-image-wrap { position: relative; aspect-ratio: 16 / 8; overflow: hidden; background: var(--soft); }
-    .dialog-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .dialog-image-wrap {
+      position: relative;
+      max-height: 75vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .dialog-image {
+      display: block;
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
     .close-button {
       position: absolute; top: 12px; right: 12px;
       width: 35px; height: 35px; border: 1px solid #e5e9e5; border-radius: 50%;
@@ -182,8 +197,8 @@
 
     <section class="intro" aria-label="Introduction">
       <p class="intro-copy">
-        I am a Master's student in AI &amp; Computer Vision at Université Paris Cité. My work spans computer vision, representation learning and language models, alongside software and data projects. You can find below a detailed list presenting these project.
-        <span class="open-source-note">To Note : These projects are not open-source, for more information please contact me.</span>
+        I am a Master's student in AI &amp; Computer Vision at Université Paris Cité. My work englobs computer vision, representation learning and language models, alongside software and data projects. You can find below a detailed list presenting these projects.
+        <span class="open-source-note"> Note : These projects are not open-source, for more information please contact me.</span>
       </p>
     </section>
 
